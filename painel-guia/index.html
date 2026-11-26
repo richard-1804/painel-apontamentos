@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Painel Integrado de Apontamentos Operacionais.">
+    <title>Painel de Apontamentos Operacionais</title>
+
+    <!-- Fonte Inter utilizada em toda a aplicação. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- =====================================================
+             PAINEL LATERAL (ASIDE)
+        ====================================================== -->
+        <aside class="sidebar" aria-label="Painel lateral">
+            <div class="sidebar__brand">
+                <img class="sidebar__logo" src="assets/logo-empresa.png" alt="Logo da empresa">
+                <h1 class="sidebar__title">Painel de<br>Apontamentos</h1>
+            </div>
+
+            <!-- Perfil exibido após a autenticação.
+                 Antes do login, o JavaScript poderá ocultar esta seção. -->
+            <section class="sidebar__profile" id="user-profile" aria-label="Perfil do operador" hidden>
+                <div class="avatar avatar--sidebar" aria-label="Foto do operador">OP</div>
+                <p class="sidebar__user-name" id="logged-user-name">Nome do operador</p>
+                <p class="sidebar__user-role">Operador</p>
+            </section>
+
+            <!-- Indicadores gerais da planta ou indicadores individuais do usuário. -->
+            <section class="indicators" aria-labelledby="indicators-title">
+                <h2 class="indicators__title" id="indicators-title">Indicadores</h2>
+
+                <div class="indicator">
+                    <span class="indicator__label">Total:</span>
+                    <strong class="indicator__value" id="total-records">XX</strong>
+                </div>
+
+                <div class="indicator">
+                    <span class="indicator__label">Horas:</span>
+                    <strong class="indicator__value" id="total-hours">XX</strong>
+                </div>
+
+                <!-- Indicadores individuais: podem ser exibidos após o login. -->
+                <div class="indicators__personal" id="personal-indicators" hidden>
+                    <div class="indicator">
+                        <span class="indicator__label">Meus registros:</span>
+                        <strong class="indicator__value" id="user-records">XX</strong>
+                    </div>
+                    <div class="indicator">
+                        <span class="indicator__label">Minhas horas:</span>
+                        <strong class="indicator__value" id="user-hours">XX</strong>
+                    </div>
+                </div>
+
+                <div class="sidebar__separator"></div>
+
+                <button class="button button--sidebar" id="open-create-modal" type="button" disabled>
+                    Registros
+                </button>
+            </section>
+
+            <!-- Rodapé da sidebar -->
+            <footer class="sidebar__footer">
+                <nav class="social-links" aria-label="Redes sociais da empresa">
+                    <a class="social-links__item" href="#" aria-label="Instagram">
+                        <img src="assets/instagram.svg" alt="">
+                    </a>
+                    <a class="social-links__item" href="#" aria-label="Twitter">
+                        <img src="assets/twitter.svg" alt="">
+                    </a>
+                    <a class="social-links__item" href="#" aria-label="LinkedIn">
+                        <img src="assets/linkedin.svg" alt="">
+                    </a>
+                </nav>
+                <p class="sidebar__copyright">Painel Operacional - Copyright-2026</p>
+            </footer>
+        </aside>
+
+        <!-- =====================================================
+             CONTEÚDO PRINCIPAL (MAIN)
+        ====================================================== -->
+        <main class="main-content" id="main-content">
+            <header class="main-header">
+                <p class="main-header__welcome" id="welcome-message" hidden>Bem-vindo(a)!</p>
+                <button class="button button--login" id="login-toggle" type="button">Login</button>
+                <button class="button button--logout" id="logout-button" type="button" hidden>Logout</button>
+            </header>
+
+            <!-- Barra de filtros -->
+            <section class="filter-bar" aria-label="Filtros de apontamentos">
+                <div class="filter-bar__heading">
+                    <span class="filter-bar__icon" aria-hidden="true">⚲</span>
+                    <h2 class="filter-bar__title">Filtros:</h2>
+                </div>
+
+                <div class="filter-options" role="group" aria-label="Categorias de apontamentos">
+                    <!-- aria-disabled representa o estado visual do visitante.
+                         Não usamos disabled para permitir que o JS detecte o clique
+                         e abra o modal de login, conforme a regra do simulado. -->
+                    <button class="filter-button is-active" type="button" data-filter="todos" aria-disabled="true">Todos</button>
+                    <button class="filter-button" type="button" data-filter="manutenção" aria-disabled="true">Manutenção</button>
+                    <button class="filter-button" type="button" data-filter="operação" aria-disabled="true">Operação</button>
+                    <button class="filter-button" type="button" data-filter="inspeção" aria-disabled="true">Inspeção</button>
+                </div>
+            </section>
+
+            <div class="main-divider"></div>
+
+            <!-- Feed de registros -->
+            <section class="records-section" aria-label="Registros operacionais">
+                <div class="records-section__topline">
+                    <span class="page-indicator" id="page-indicator">Página 1 de 3</span>
+                    <p class="records-section__feedback" id="records-feedback" aria-live="polite"></p>
+                </div>
+
+                <!-- O JavaScript poderá substituir os cards deste contêiner. -->
+                <div class="records-grid" id="records-container">
+                    <!-- CARD 1 -->
+                    <article class="record-card" data-record-id="1" data-category="manutenção">
+                        <div class="record-card__header">
+                            <h3 class="record-card__title">Manutenção preventiva</h3>
+                            <button class="record-card__edit" type="button" data-edit-record="1" aria-label="Editar registro Manutenção preventiva">Editar</button>
+                        </div>
+
+                        <div class="record-card__operator">
+                            <div class="avatar" aria-label="Foto ilustrativa do operador">OP</div>
+                            <p class="record-card__operator-name">Nome do operador</p>
+                        </div>
+
+                        <dl class="record-details">
+                            <div class="record-details__item">
+                                <dt>Distância</dt>
+                                <dd>3,5 km</dd>
+                            </div>
+                            <div class="record-details__item">
+                                <dt>Tempo de execução</dt>
+                                <dd>1,5 h</dd>
+                            </div>
+                            <div class="record-details__item">
+                                <dt>Eficiência</dt>
+                                <dd>95%</dd>
+                            </div>
+                            <div class="record-details__item">
+                                <dt>Data e hora</dt>
+                                <dd>09:30 - 09/11/26</dd>
+                            </div>
+                        </dl>
+
+                        <div class="record-card__actions">
+                            <button class="interaction-button" type="button" data-like-record="1" aria-label="Curtir registro" aria-disabled="true">
+                                <img src="assets/like.svg" alt="">
+                                <span class="interaction-button__count" data-like-count="1">2</span>
+                            </button>
+                            <button class="interaction-button" type="button" data-comment-toggle="1" aria-label="Ver comentários" aria-disabled="true">
+                                <span class="interaction-button__count" data-comment-count="1">1</span>
+                                <img src="assets/chat.svg" alt="">
+                            </button>
+                        </div>
+
+                        <section class="comments-panel" data-comments-panel="1" aria-label="Comentários do registro" hidden>
+                            <div class="comments-list" data-comments-list="1">
+                                <p class="comment"><strong>Operador:</strong> Serviço realizado.</p>
+                            </div>
+                            <form class="comment-form" data-comment-form="1">
+                                <label class="visually-hidden" for="comment-1">Escrever um comentário</label>
+                                <textarea id="comment-1" name="comment" placeholder="Escrever um comentário..." rows="2"></textarea>
+                                <button class="icon-button" type="submit" aria-label="Enviar comentário">
+                                    <img src="assets/send.svg" alt="">
+                                </button>
+                            </form>
+                            <p class="form-error" data-comment-error="1" aria-live="polite"></p>
+                        </section>
+                    </article>
+
+                    <!-- CARD 2 -->
+                    <article class="record-card" data-record-id="2" data-category="operação">
+                        <div class="record-card__header">
+                            <h3 class="record-card__title">Operação de equipamento</h3>
+                            <button class="record-card__edit" type="button" data-edit-record="2" aria-label="Editar registro Operação de equipamento">Editar</button>
+                        </div>
+                        <div class="record-card__operator">
+                            <div class="avatar" aria-label="Foto ilustrativa do operador">OP</div>
+                            <p class="record-card__operator-name">Nome do operador</p>
+                        </div>
+                        <dl class="record-details">
+                            <div class="record-details__item"><dt>Distância</dt><dd>2,0 km</dd></div>
+                            <div class="record-details__item"><dt>Tempo de execução</dt><dd>2 h</dd></div>
+                            <div class="record-details__item"><dt>Eficiência</dt><dd>90%</dd></div>
+                            <div class="record-details__item"><dt>Data e hora</dt><dd>10:15 - 09/11/26</dd></div>
+                        </dl>
+                        <div class="record-card__actions">
+                            <button class="interaction-button" type="button" data-like-record="2" aria-label="Curtir registro" aria-disabled="true"><img src="assets/like.svg" alt=""><span class="interaction-button__count" data-like-count="2">2</span></button>
+                            <button class="interaction-button" type="button" data-comment-toggle="2" aria-label="Ver comentários" aria-disabled="true"><span class="interaction-button__count" data-comment-count="2">1</span><img src="assets/chat.svg" alt=""></button>
+                        </div>
+                        <section class="comments-panel" data-comments-panel="2" aria-label="Comentários do registro" hidden>
+                            <div class="comments-list" data-comments-list="2"></div>
+                            <form class="comment-form" data-comment-form="2">
+                                <label class="visually-hidden" for="comment-2">Escrever um comentário</label>
+                                <textarea id="comment-2" name="comment" placeholder="Escrever um comentário..." rows="2"></textarea>
+                                <button class="icon-button" type="submit" aria-label="Enviar comentário"><img src="assets/send.svg" alt=""></button>
+                            </form>
+                            <p class="form-error" data-comment-error="2" aria-live="polite"></p>
+                        </section>
+                    </article>
+
+                    <!-- CARD 3 -->
+                    <article class="record-card" data-record-id="3" data-category="inspeção">
+                        <div class="record-card__header">
+                            <h3 class="record-card__title">Inspeção de segurança</h3>
+                            <button class="record-card__edit" type="button" data-edit-record="3" aria-label="Editar registro Inspeção de segurança">Editar</button>
+                        </div>
+                        <div class="record-card__operator">
+                            <div class="avatar" aria-label="Foto ilustrativa do operador">OP</div>
+                            <p class="record-card__operator-name">Nome do operador</p>
+                        </div>
+                        <dl class="record-details">
+                            <div class="record-details__item"><dt>Distância</dt><dd>1,2 km</dd></div>
+                            <div class="record-details__item"><dt>Tempo de execução</dt><dd>0,5 h</dd></div>
+                            <div class="record-details__item"><dt>Eficiência</dt><dd>98%</dd></div>
+                            <div class="record-details__item"><dt>Data e hora</dt><dd>11:00 - 09/11/26</dd></div>
+                        </dl>
+                        <div class="record-card__actions">
+                            <button class="interaction-button" type="button" data-like-record="3" aria-label="Curtir registro" aria-disabled="true"><img src="assets/like.svg" alt=""><span class="interaction-button__count" data-like-count="3">2</span></button>
+                            <button class="interaction-button" type="button" data-comment-toggle="3" aria-label="Ver comentários" aria-disabled="true"><span class="interaction-button__count" data-comment-count="3">1</span><img src="assets/chat.svg" alt=""></button>
+                        </div>
+                        <section class="comments-panel" data-comments-panel="3" aria-label="Comentários do registro" hidden>
+                            <div class="comments-list" data-comments-list="3"></div>
+                            <form class="comment-form" data-comment-form="3">
+                                <label class="visually-hidden" for="comment-3">Escrever um comentário</label>
+                                <textarea id="comment-3" name="comment" placeholder="Escrever um comentário..." rows="2"></textarea>
+                                <button class="icon-button" type="submit" aria-label="Enviar comentário"><img src="assets/send.svg" alt=""></button>
+                            </form>
+                            <p class="form-error" data-comment-error="3" aria-live="polite"></p>
+                        </section>
+                    </article>
+
+                    <!-- CARD 4 -->
+                    <article class="record-card" data-record-id="4" data-category="manutenção">
+                        <div class="record-card__header">
+                            <h3 class="record-card__title">Ajuste de componentes</h3>
+                            <button class="record-card__edit" type="button" data-edit-record="4" aria-label="Editar registro Ajuste de componentes">Editar</button>
+                        </div>
+                        <div class="record-card__operator">
+                            <div class="avatar" aria-label="Foto ilustrativa do operador">OP</div>
+                            <p class="record-card__operator-name">Nome do operador</p>
+                        </div>
+                        <dl class="record-details">
+                            <div class="record-details__item"><dt>Distância</dt><dd>4,0 km</dd></div>
+                            <div class="record-details__item"><dt>Tempo de execução</dt><dd>1 h</dd></div>
+                            <div class="record-details__item"><dt>Eficiência</dt><dd>92%</dd></div>
+                            <div class="record-details__item"><dt>Data e hora</dt><dd>11:45 - 09/11/26</dd></div>
+                        </dl>
+                        <div class="record-card__actions">
+                            <button class="interaction-button" type="button" data-like-record="4" aria-label="Curtir registro" aria-disabled="true"><img src="assets/like.svg" alt=""><span class="interaction-button__count" data-like-count="4">2</span></button>
+                            <button class="interaction-button" type="button" data-comment-toggle="4" aria-label="Ver comentários" aria-disabled="true"><span class="interaction-button__count" data-comment-count="4">1</span><img src="assets/chat.svg" alt=""></button>
+                        </div>
+                        <section class="comments-panel" data-comments-panel="4" aria-label="Comentários do registro" hidden>
+                            <div class="comments-list" data-comments-list="4"></div>
+                            <form class="comment-form" data-comment-form="4">
+                                <label class="visually-hidden" for="comment-4">Escrever um comentário</label>
+                                <textarea id="comment-4" name="comment" placeholder="Escrever um comentário..." rows="2"></textarea>
+                                <button class="icon-button" type="submit" aria-label="Enviar comentário"><img src="assets/send.svg" alt=""></button>
+                            </form>
+                            <p class="form-error" data-comment-error="4" aria-live="polite"></p>
+                        </section>
+                    </article>
+                </div>
+
+                <!-- Paginação: botões continuam clicáveis para que o JS possa
+                     interceptar a ação e solicitar login ao visitante. -->
+                <nav class="pagination" aria-label="Paginação dos registros">
+                    <button class="pagination__button" type="button" data-page="first" aria-disabled="true">Primeira</button>
+                    <button class="pagination__button" type="button" data-page="previous" aria-disabled="true">Anterior</button>
+                    <button class="pagination__button is-current" type="button" data-page-number="1" aria-current="page">1</button>
+                    <button class="pagination__button" type="button" data-page-number="2" aria-disabled="true">2</button>
+                    <button class="pagination__button" type="button" data-page-number="3" aria-disabled="true">3</button>
+                    <button class="pagination__button" type="button" data-page="next" aria-disabled="true">Próxima</button>
+                    <button class="pagination__button" type="button" data-page="last" aria-disabled="true">Última</button>
+                </nav>
+            </section>
+        </main>
+    </div>
+
+    <!-- =========================================================
+         MODAL DE LOGIN
+         hidden mantém o modal fechado inicialmente.
+    ========================================================== -->
+    <div class="modal-overlay" id="login-modal" hidden>
+        <section class="modal modal--login" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+            <button class="modal__close" type="button" data-close-modal="login-modal" aria-label="Fechar modal">
+                <img src="assets/x.svg" alt="">
+            </button>
+            <h2 class="modal__title" id="login-modal-title">Entre na sua conta</h2>
+
+            <form class="form" id="login-form" novalidate>
+                <div class="form__field">
+                    <label for="login-email">E-mail</label>
+                    <input id="login-email" name="email" type="email" placeholder="Digite seu e-mail" autocomplete="username" required>
+                    <small class="form-error" id="login-email-error" aria-live="polite"></small>
+                </div>
+                <div class="form__field">
+                    <label for="login-password">Senha</label>
+                    <input id="login-password" name="password" type="password" placeholder="Digite sua senha" autocomplete="current-password" required>
+                    <small class="form-error" id="login-password-error" aria-live="polite"></small>
+                </div>
+                <p class="form__general-error" id="login-general-error" aria-live="polite"></p>
+                <div class="modal__actions">
+                    <button class="button button--cancel" type="button" data-close-modal="login-modal">Cancelar</button>
+                    <button class="button button--primary" type="submit">Login</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <!-- =========================================================
+         MODAL DE CRIAÇÃO DE REGISTRO
+    ========================================================== -->
+    <div class="modal-overlay" id="create-modal" hidden>
+        <section class="modal modal--record" role="dialog" aria-modal="true" aria-labelledby="create-modal-title">
+            <button class="modal__close" type="button" data-close-modal="create-modal" aria-label="Fechar modal">
+                <img src="assets/x.svg" alt="">
+            </button>
+            <h2 class="modal__title" id="create-modal-title">Criar Registro</h2>
+
+            <form class="form" id="create-record-form" novalidate>
+                <div class="form-grid">
+                    <div class="form__field">
+                        <label for="create-title">Título do Apontamento</label>
+                        <input id="create-title" name="title" type="text" placeholder="Ex.: Manutenção preventiva" required>
+                        <small class="form-error" data-error-for="create-title"></small>
+                    </div>
+                    <div class="form__field">
+                        <label for="create-operator">Nome do Operador</label>
+                        <input id="create-operator" name="operator" type="text" placeholder="Nome do operador" required>
+                        <small class="form-error" data-error-for="create-operator"></small>
+                    </div>
+                    <div class="form__field">
+                        <label for="create-category">Tipo de Apontamento</label>
+                        <select id="create-category" name="category" required>
+                            <option value="">Selecione uma categoria</option>
+                            <option value="manutenção">Manutenção</option>
+                            <option value="operação">Operação</option>
+                            <option value="inspeção">Inspeção</option>
+                        </select>
+                        <small class="form-error" data-error-for="create-category"></small>
+                    </div>
+                    <div class="form__field">
+                        <label for="create-distance">Distância / Área (metros)</label>
+                        <input id="create-distance" name="distance" type="number" min="0" step="any" placeholder="Ex.: 3500" required>
+                        <small class="form-error" data-error-for="create-distance"></small>
+                    </div>
+                    <div class="form__field">
+                        <label for="create-duration">Tempo de execução (minutos)</label>
+                        <input id="create-duration" name="duration" type="number" min="0" step="any" placeholder="Ex.: 90" required>
+                        <small class="form-error" data-error-for="create-duration"></small>
+                    </div>
+                    <div class="form__field">
+                        <label for="create-date">Data e hora</label>
+                        <input id="create-date" name="date" type="datetime-local" required>
+                        <small class="form-error" data-error-for="create-date"></small>
+                    </div>
+                </div>
+                <p class="form__hint">A distância será exibida em quilômetros e o tempo em horas.</p>
+                <div class="modal__actions">
+                    <button class="button button--cancel" type="button" data-close-modal="create-modal">Cancelar</button>
+                    <button class="button button--primary" type="submit">Criar</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <!-- =========================================================
+         MODAL DE EDIÇÃO DE REGISTRO
+         Os campos serão preenchidos pelo JavaScript ao abrir o modal.
+    ========================================================== -->
+    <div class="modal-overlay" id="edit-modal" hidden>
+        <section class="modal modal--record" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+            <button class="modal__close" type="button" data-close-modal="edit-modal" aria-label="Fechar modal">
+                <img src="assets/x.svg" alt="">
+            </button>
+            <h2 class="modal__title" id="edit-modal-title">Editar Registro</h2>
+
+            <form class="form" id="edit-record-form" novalidate>
+                <input type="hidden" id="edit-record-id" name="recordId">
+                <div class="form-grid">
+                    <div class="form__field">
+                        <label for="edit-title">Título do Apontamento</label>
+                        <input id="edit-title" name="title" type="text" placeholder="Título do apontamento" required>
+                        <small class="form-error" data-error-for="edit-title"></small>
+                    </div>
+                    <div class="form__field">
+                        <label for="edit-operator">Nome do Operador</label>
+                        <input id="edit-operator" name="operator" type="text" placeholder="Nome do operador" required>
+                        <small class="form-error" data-error-for="edit-operator"></small>
+                    </div>
+                    <div class="form__field">
+                        <label for="edit-category">Tipo de Apontamento</label>
+                        <select id="edit-category" name="category" required>
+                            <option value="">Selecione uma categoria</option>
+                            <option value="manutenção">Manutenção</option>
+                            <option value="operação">Operação</option>
+                            <option value="inspeção">Inspeção</option>
+                        </select>
+                        <small class="form-error" data-error-for="edit-category"></small>
+                    </div>
+                    <div class="form__field">
+                        <label for="edit-distance">Distância / Área (metros)</label>
+                        <input id="edit-distance" name="distance" type="number" min="0" step="any" placeholder="Distância em metros" required>
+                        <small class="form-error" data-error-for="edit-distance"></small>
+                    </div>
+                    <div class="form__field">
+                        <label for="edit-duration">Tempo de execução (minutos)</label>
+                        <input id="edit-duration" name="duration" type="number" min="0" step="any" placeholder="Tempo em minutos" required>
+                        <small class="form-error" data-error-for="edit-duration"></small>
+                    </div>
+                    <div class="form__field">
+                        <label for="edit-date">Data e hora</label>
+                        <input id="edit-date" name="date" type="datetime-local" required>
+                        <small class="form-error" data-error-for="edit-date"></small>
+                    </div>
+                </div>
+                <div class="modal__actions">
+                    <button class="button button--cancel" type="button" data-close-modal="edit-modal">Cancelar</button>
+                    <button class="button button--primary" type="submit">Salvar</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</body>
+</html>

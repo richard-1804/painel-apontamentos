@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Painel Integrado de Apontamentos Operacionais.">
+    <title>Painel de Apontamentos Operacionais</title>
+
+    <!-- Fonte Inter utilizada em toda a aplicação. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <div class="logo-empresa">
+            <img src="" alt="logo-da-empresa">
+        </div>
+
+        <article class="sidebar-painel">
+            <h2>PAINEL DE APONTAMENTOS</h2>
+
+            <section class="sidebar-main-content">
+                <div class="indicadores">
+                    <h3>INDICADORES</h3>
+
+                    <p>TOTAL: <span id="indicador-total">XX</span> </p>
+                    <p>HORAS: <span id="indicador-horas">XX:XX</span> </p>
+                </div>
+
+                <button type="button" disabled>REGISTROS</button>
+            </section>
+
+        </article>
+
+        <footer class="sidebar-footer">
+            <div class="footer-icons">
+                <a href="" target="_blank">
+                    <img src="" alt="Instagram">
+                </a>
+
+                <a href="" target="_blank">
+                    <img src="" alt="Twitter">
+                </a>
+
+                <a href="" target="_blank">
+                    <img src="" alt="Linkedin">
+                </a>
+            </div>
+            <p>Daniel Richard - Copyright-2026</p>
+        </footer>
+    </aside>
+
+    <main>
+        <header class="main-header">
+            <section class="filtros">
+                <div class="filtro-title">
+                    <img src="" alt="Ícone de filtro">
+                    <p>FILTROS</p>
+                </div>
+
+                <div class="filtros-functions">
+                    <p class="buttons-filter"  id="todos">TODOS</p>
+                    <p class="buttons-filter"  id="manutencao">MANUTENÇÃO</p>
+                    <p class="buttons-filter"  id="operecao">OPERAÇÃO</p>
+                    <p class="buttons-filter"  id="inspecao">INSPEÇÃO</p>
+                </div>
+            </section>
+
+            <button type="button">LOGIN</button>
+        </header>
+
+        <div class="exibir-pgs">
+                <p>Página 
+                    <span id="qtd-inicial">0</span>
+                     de 
+                     <span id="qtd-final">0</span>
+                </p>
+        </div>
+
+        <article class="main-cards">
+
+            <!-- CARD 1 -->
+            <article class="card-content" data-record-id="1" data-category="manutenção">
+                <div class="card-header">
+                    <h3 class="card-title">Manutenção preventiva</h3>
+                    <button class="card-edit" type="button" data-edit-record="1" aria-label="Editar registro Manutenção preventiva">Editar</button>
+                </div>
+
+                <div class="card-identification">
+                    <div class="avatar" aria-label="Foto ilustrativa do operador">OP</div>
+                    <p class="card-identification-name">Nome do operador</p>
+                </div>
+
+                <dl class="card-details">
+                    <div class="details-item">
+                        <dt>Distância</dt>
+                        <dd>3,5 km</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Tempo de execução</dt>
+                        <dd>1,5 h</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Eficiência</dt>
+                        <dd>95%</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Data e hora</dt>
+                        <dd>09:30 - 09/11/26</dd>
+                    </div>
+                </dl>
+
+                <div class="card-actions">
+                    <button class="interaction-button" type="button" data-like-record="1" aria-label="Curtir registro" aria-disabled="true">
+                        <img src="assets/like.svg" alt="">
+                        <span class="interaction-button__count" data-like-count="1">2</span>
+                    </button>
+                    <button class="interaction-button" type="button" data-comment-toggle="1" aria-label="Ver comentários" aria-disabled="true">
+                        <span class="interaction-button__count" data-comment-count="1">1</span>
+                        <img src="assets/chat.svg" alt="">
+                    </button>
+                </div>
+
+                <section class="comments-panel" data-comments-panel="1" aria-label="Comentários do registro" hidden>
+                    <div class="comments-list" data-comments-list="1">
+                        <p class="comment"><strong>Operador:</strong> Serviço realizado.</p>
+                    </div>
+                    <form class="comment-form" data-comment-form="1">
+                        <label class="visually-hidden" for="comment-1">Escrever um comentário</label>
+                        <textarea id="comment-1" name="comment" placeholder="Escrever um comentário..." rows="2"></textarea>
+                        <button class="icon-button" type="submit" aria-label="Enviar comentário">
+                            <img src="assets/send.svg" alt="">
+                        </button>
+                    </form>
+                    <p class="form-error" data-comment-error="1" aria-live="polite"></p>
+                </section>
+            </article>
+
+            <!-- CARD 2 -->
+            <article class="card-content" data-record-id="2" data-category="manutenção">
+                <div class="card-header">
+                    <h3 class="card-title">Manutenção preventiva</h3>
+                    <button class="card-edit" type="button" data-edit-record="2" aria-label="Editar registro Manutenção preventiva">Editar</button>
+                </div>
+
+                <div class="card-identification">
+                    <div class="avatar" aria-label="Foto ilustrativa do operador">OP</div>
+                    <p class="card-identification-name">Nome do operador</p>
+                </div>
+
+                <dl class="card-details">
+                    <div class="details-item">
+                        <dt>Distância</dt>
+                        <dd>3,5 km</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Tempo de execução</dt>
+                        <dd>1,5 h</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Eficiência</dt>
+                        <dd>95%</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Data e hora</dt>
+                        <dd>09:30 - 09/11/26</dd>
+                    </div>
+                </dl>
+
+                <div class="card-actions">
+                    <button class="interaction-button" type="button" data-like-record="2" aria-label="Curtir registro" aria-disabled="true">
+                        <img src="assets/like.svg" alt="">
+                        <span class="interaction-button__count" data-like-count="2">2</span>
+                    </button>
+                    <button class="interaction-button" type="button" data-comment-toggle="2" aria-label="Ver comentários" aria-disabled="true">
+                        <span class="interaction-button__count" data-comment-count="2">1</span>
+                        <img src="assets/chat.svg" alt="">
+                    </button>
+                </div>
+
+                <section class="comments-panel" data-comments-panel="2" aria-label="Comentários do registro" hidden>
+                    <div class="comments-list" data-comments-list="2">
+                        <p class="comment"><strong>Operador:</strong> Serviço realizado.</p>
+                    </div>
+                    <form class="comment-form" data-comment-form="2">
+                        <label class="visually-hidden" for="comment-2">Escrever um comentário</label>
+                        <textarea id="comment-2" name="comment" placeholder="Escrever um comentário..." rows="2"></textarea>
+                        <button class="icon-button" type="submit" aria-label="Enviar comentário">
+                            <img src="assets/send.svg" alt="">
+                        </button>
+                    </form>
+                    <p class="form-error" data-comment-error="2" aria-live="polite"></p>
+                </section>
+            </article>
+
+            <!-- CARD 3 -->
+            <article class="card-content" data-record-id="3" data-category="manutenção">
+                <div class="card-header">
+                    <h3 class="card-title">Manutenção preventiva</h3>
+                    <button class="card-edit" type="button" data-edit-record="3" aria-label="Editar registro Manutenção preventiva">Editar</button>
+                </div>
+
+                <div class="card-identification">
+                    <div class="avatar" aria-label="Foto ilustrativa do operador">OP</div>
+                    <p class="card-identification-name">Nome do operador</p>
+                </div>
+
+                <dl class="card-details">
+                    <div class="details-item">
+                        <dt>Distância</dt>
+                        <dd>3,5 km</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Tempo de execução</dt>
+                        <dd>1,5 h</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Eficiência</dt>
+                        <dd>95%</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Data e hora</dt>
+                        <dd>09:30 - 09/11/26</dd>
+                    </div>
+                </dl>
+
+                <div class="card-actions">
+                    <button class="interaction-button" type="button" data-like-record="3" aria-label="Curtir registro" aria-disabled="true">
+                        <img src="assets/like.svg" alt="">
+                        <span class="interaction-button__count" data-like-count="3">2</span>
+                    </button>
+                    <button class="interaction-button" type="button" data-comment-toggle="3" aria-label="Ver comentários" aria-disabled="true">
+                        <span class="interaction-button__count" data-comment-count="3">1</span>
+                        <img src="assets/chat.svg" alt="">
+                    </button>
+                </div>
+
+                <section class="comments-panel" data-comments-panel="3" aria-label="Comentários do registro" hidden>
+                    <div class="comments-list" data-comments-list="3">
+                        <p class="comment"><strong>Operador:</strong> Serviço realizado.</p>
+                    </div>
+                    <form class="comment-form" data-comment-form="3">
+                        <label class="visually-hidden" for="comment-3">Escrever um comentário</label>
+                        <textarea id="comment-3" name="comment" placeholder="Escrever um comentário..." rows="2"></textarea>
+                        <button class="icon-button" type="submit" aria-label="Enviar comentário">
+                            <img src="assets/send.svg" alt="">
+                        </button>
+                    </form>
+                    <p class="form-error" data-comment-error="3" aria-live="polite"></p>
+                </section>
+            </article>
+
+            <!-- CARD 4 -->
+            <article class="card-content" data-record-id="4" data-category="manutenção">
+                <div class="card-header">
+                    <h3 class="card-title">Manutenção preventiva</h3>
+                    <button class="card-edit" type="button" data-edit-record="4" aria-label="Editar registro Manutenção preventiva">Editar</button>
+                </div>
+
+                <div class="card-identification">
+                    <div class="avatar" aria-label="Foto ilustrativa do operador">OP</div>
+                    <p class="card-identification-name">Nome do operador</p>
+                </div>
+
+                <dl class="card-details">
+                    <div class="details-item">
+                        <dt>Distância</dt>
+                        <dd>3,5 km</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Tempo de execução</dt>
+                        <dd>1,5 h</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Eficiência</dt>
+                        <dd>95%</dd>
+                    </div>
+                    <div class="details-item">
+                        <dt>Data e hora</dt>
+                        <dd>09:30 - 09/11/26</dd>
+                    </div>
+                </dl>
+
+                <div class="card-actions">
+                    <button class="interaction-button" type="button" data-like-record="4" aria-label="Curtir registro" aria-disabled="true">
+                        <img src="assets/like.svg" alt="">
+                        <span class="interaction-button__count" data-like-count="4">2</span>
+                    </button>
+                    <button class="interaction-button" type="button" data-comment-toggle="4" aria-label="Ver comentários" aria-disabled="true">
+                        <span class="interaction-button__count" data-comment-count="4">1</span>
+                        <img src="assets/chat.svg" alt="">
+                    </button>
+                </div>
+
+                <section class="comments-panel" data-comments-panel="4" aria-label="Comentários do registro" hidden>
+                    <div class="comments-list" data-comments-list="4">
+                        <p class="comment"><strong>Operador:</strong> Serviço realizado.</p>
+                    </div>
+                    <form class="comment-form" data-comment-form="4">
+                        <label class="visually-hidden" for="comment-4">Escrever um comentário</label>
+                        <textarea id="comment-4" name="comment" placeholder="Escrever um comentário..." rows="2"></textarea>
+                        <button class="icon-button" type="submit" aria-label="Enviar comentário">
+                            <img src="assets/send.svg" alt="">
+                        </button>
+                    </form>
+                    <p class="form-error" data-comment-error="4" aria-live="polite"></p>
+                </section>
+            </article>
+
+        </article>
+
+        <section class="pagination">
+            <button type="button" class="button-pgn">
+                <p>Primeiro</p>
+            </button>
+
+            <button type="button" class="button-pgn">
+                <img src="" alt="Voltar">
+                <p>Anterior</p>
+            </button>
+
+            <button type="button" class="button-pgn">
+                <p>Próximo</p>
+                <img src="" alt="Avançar">
+            </button>
+
+            <button type="button" class="button-pgn">
+                <p>Último</p>
+            </button>
+        </section>
+
+    </main>
+</body>
+</html>

@@ -1,0 +1,34 @@
+/* =============================================================
+   1. CONFIGURAÇÕES GERAIS E VARIÁVEIS
+   ============================================================= */
+:root {
+    --color-dark: #333333;
+    --color-white: #FFFFFF;
+    --color-purple: #483DAD;
+    --color-red: #FF0000;
+
+    /* Cores complementares sugeridas para fundos e divisórias. */
+    --color-page: #F5F5F5;
+    --color-border: #DDDDDD;
+    --color-muted: #777777;
+    --color-disabled: #BDBDBD;
+
+    --font-main: 'Inter', Arial, sans-serif;
+    --radius-small: 6px;
+    --radius-medium: 10px;
+    --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--color-page);
+    color: var(--color-dark);
+    font-family: var(--font-main);
+    font-size: 14px;
+}

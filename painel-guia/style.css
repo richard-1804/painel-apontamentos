@@ -1,0 +1,958 @@
+/* =============================================================
+   1. CONFIGURAÇÕES GERAIS E VARIÁVEIS
+   ============================================================= */
+:root {
+    --color-dark: #333333;
+    --color-white: #FFFFFF;
+    --color-purple: #483DAD;
+    --color-red: #FF0000;
+
+    /* Cores complementares sugeridas para fundos e divisórias. */
+    --color-page: #F5F5F5;
+    --color-border: #DDDDDD;
+    --color-muted: #777777;
+    --color-disabled: #BDBDBD;
+
+    --font-main: 'Inter', Arial, sans-serif;
+    --radius-small: 6px;
+    --radius-medium: 10px;
+    --shadow-card: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    background: var(--color-page);
+    color: var(--color-dark);
+    font-family: var(--font-main);
+    font-size: 14px;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--color-purple);
+    outline-offset: 2px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* =============================================================
+   2. ESTRUTURA PRINCIPAL: SIDEBAR + MAIN
+   ============================================================= */
+.app-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 16px;
+    width: min(100% - 32px, 1440px);
+    min-height: calc(100vh - 32px);
+    margin: 16px auto;
+}
+
+/* =============================================================
+   3. PAINEL LATERAL (ASIDE)
+   ============================================================= */
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 640px;
+    padding: 24px 12px 16px;
+    color: var(--color-white);
+    background: var(--color-dark);
+    border-radius: var(--radius-medium);
+}
+
+.sidebar__brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+
+.sidebar__logo {
+    display: block;
+    width: min(100%, 165px);
+    height: 100px;
+    object-fit: contain;
+    margin-bottom: 8px;
+}
+
+.sidebar__title {
+    max-width: 180px;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1.25;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.sidebar__profile {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    margin-top: 20px;
+    text-align: center;
+}
+
+.sidebar__user-name {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.sidebar__user-role {
+    color: #D5D5D5;
+    font-size: 11px;
+}
+
+/* Caixa de indicadores */
+.indicators {
+    width: 100%;
+    margin-top: 26px;
+    padding: 18px 12px 16px;
+    background: #555252;
+    border: 1px solid #777777;
+    border-radius: var(--radius-medium);
+    text-align: center;
+}
+
+.indicators__title {
+    margin-bottom: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.indicator {
+    display: flex;
+    justify-content: center;
+    gap: 5px;
+    margin: 20px 0;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.indicator__label,
+.indicator__value {
+    font-weight: 600;
+}
+
+.indicators__personal {
+    padding-top: 4px;
+}
+
+.sidebar__separator {
+    width: 100%;
+    height: 1px;
+    margin: 24px 0 18px;
+    background: var(--color-white);
+}
+
+.button--sidebar {
+    width: 100%;
+    min-height: 34px;
+    color: var(--color-white);
+    background: transparent;
+    border: 1px solid var(--color-white);
+    border-radius: 5px;
+    font-size: 11px;
+    text-transform: uppercase;
+    transition: background 0.2s ease;
+}
+
+.button--sidebar:disabled {
+    color: #E0E0E0;
+    background: #777777;
+    border-color: #BDBDBD;
+    cursor: not-allowed;
+    opacity: 0.75;
+}
+
+.button--sidebar:not(:disabled),
+.button--sidebar.is-active {
+    background: var(--color-purple);
+    border-color: var(--color-white);
+}
+
+.sidebar__footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 28px;
+}
+
+.social-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+}
+
+.social-links__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+}
+
+.social-links__item img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.sidebar__copyright {
+    font-size: 10px;
+    font-weight: 500;
+    text-align: center;
+}
+
+/* Avatar temporário em formato de círculo. Pode ser substituído por uma foto. */
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 58px;
+    height: 58px;
+    color: var(--color-dark);
+    background: #EEEEEE;
+    border: 2px solid var(--color-dark);
+    border-radius: 50%;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.avatar--sidebar {
+    width: 66px;
+    height: 66px;
+    color: var(--color-white);
+    background: #555252;
+    border-color: var(--color-white);
+}
+
+/* =============================================================
+   4. ÁREA PRINCIPAL E CABEÇALHO
+   ============================================================= */
+.main-content {
+    min-width: 0;
+    padding: 16px 24px 22px;
+    background: var(--color-white);
+    border: 1px solid #777777;
+    border-radius: var(--radius-medium);
+}
+
+.main-header {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    min-height: 44px;
+    margin-bottom: 14px;
+}
+
+.main-header__welcome {
+    margin-right: auto;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 0 20px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+
+.button--login {
+    min-width: 104px;
+    color: var(--color-dark);
+    background: var(--color-white);
+    border-color: var(--color-dark);
+}
+
+.button--login:hover {
+    background: #F0F0F0;
+}
+
+.button--logout,
+.button--primary {
+    color: var(--color-white);
+    background: var(--color-dark);
+}
+
+.button--logout:hover,
+.button--primary:hover {
+    background: #4A4A4A;
+}
+
+.button--cancel {
+    color: var(--color-dark);
+    background: transparent;
+    border-color: var(--color-dark);
+}
+
+.button--cancel:hover {
+    background: #EEEEEE;
+}
+
+/* =============================================================
+   5. FILTROS
+   ============================================================= */
+.filter-bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 12px;
+    min-height: 48px;
+    padding: 7px 12px;
+    color: var(--color-white);
+    background: var(--color-dark);
+    border-radius: var(--radius-small);
+}
+
+.filter-bar__heading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+}
+
+.filter-bar__icon {
+    font-size: 20px;
+    line-height: 1;
+}
+
+.filter-bar__title {
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.filter-options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 5px;
+}
+
+.filter-button {
+    min-height: 28px;
+    padding: 0 10px;
+    color: var(--color-white);
+    background: transparent;
+    border: 0;
+    border-radius: 5px;
+    font-size: 10px;
+    text-transform: uppercase;
+}
+
+.filter-button:hover,
+.filter-button.is-active {
+    background: var(--color-purple);
+}
+
+/* Estado visual de visitante. O atributo aria-disabled não bloqueia o clique. */
+.filter-button[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.main-divider {
+    width: 100%;
+    height: 1px;
+    margin: 14px 0 10px;
+    background: #999999;
+}
+
+/* =============================================================
+   6. FEED E CARDS DE REGISTROS
+   ============================================================= */
+.records-section {
+    width: 100%;
+}
+
+.records-section__topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 28px;
+    margin-bottom: 12px;
+}
+
+.page-indicator {
+    display: inline-flex;
+    align-items: center;
+    min-height: 27px;
+    padding: 0 14px;
+    color: var(--color-white);
+    background: var(--color-purple);
+    border-radius: 7px;
+    font-size: 10px;
+    font-weight: 500;
+}
+
+.records-section__feedback {
+    color: var(--color-muted);
+    font-size: 12px;
+}
+
+.records-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 24px;
+    width: min(100%, 760px);
+    margin: 0 auto;
+}
+
+.record-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-height: 250px;
+    padding: 16px 18px 12px;
+    background: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: 9px;
+    box-shadow: var(--shadow-card);
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.record-card:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+    transform: translateY(-2px);
+}
+
+.record-card__header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 24px;
+    margin-bottom: 8px;
+}
+
+.record-card__title {
+    overflow: hidden;
+    max-width: 100%;
+    color: var(--color-dark);
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* O botão de edição aparece quando o usuário passa o mouse sobre o card. */
+.record-card__edit {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    padding: 6px 12px;
+    color: var(--color-white);
+    background: var(--color-purple);
+    border: 0;
+    border-radius: 5px;
+    font-size: 11px;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-50%);
+    transition: opacity 0.2s ease;
+}
+
+.record-card:hover .record-card__edit,
+.record-card__edit:focus-visible {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.record-card__operator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+.record-card__operator-name {
+    overflow: hidden;
+    max-width: 100%;
+    font-size: 10px;
+    text-align: center;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.record-details {
+    display: grid;
+    gap: 7px;
+    margin-bottom: 12px;
+}
+
+.record-details__item {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    font-size: 10px;
+}
+
+.record-details__item dt {
+    color: #555555;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.record-details__item dd {
+    color: var(--color-dark);
+    font-weight: 400;
+}
+
+.record-card__actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: auto;
+}
+
+.interaction-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    min-width: 30px;
+    padding: 3px;
+    color: var(--color-dark);
+    background: transparent;
+    border: 0;
+    font-size: 11px;
+}
+
+.interaction-button img {
+    display: block;
+    width: 15px;
+    height: 15px;
+    object-fit: contain;
+}
+
+.interaction-button.is-liked img {
+    filter: none;
+    /* O JavaScript poderá adicionar esta classe ao curtir.
+       Para SVG externo, a troca de cor depende de como o arquivo foi construído. */
+}
+
+.interaction-button.is-liked {
+    color: var(--color-red);
+}
+
+.interaction-button[aria-disabled="true"] {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+/* =============================================================
+   7. ÁREA DE COMENTÁRIOS EXPANSÍVEL
+   ============================================================= */
+.comments-panel {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--color-border);
+}
+
+.comments-list {
+    display: grid;
+    gap: 8px;
+    max-height: 130px;
+    margin-bottom: 10px;
+    overflow-y: auto;
+}
+
+.comment {
+    padding: 7px 9px;
+    background: #F3F3F3;
+    border-radius: 5px;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.comment-form {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+}
+
+.comment-form textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 42px;
+    padding: 9px;
+    resize: vertical;
+    border: 1px solid #AAAAAA;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.icon-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    flex: 0 0 auto;
+    background: var(--color-dark);
+    border: 0;
+    border-radius: 5px;
+}
+
+.icon-button img {
+    width: 17px;
+    height: 17px;
+    object-fit: contain;
+}
+
+/* =============================================================
+   8. PAGINAÇÃO
+   ============================================================= */
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 20px;
+}
+
+.pagination__button {
+    min-height: 30px;
+    padding: 0 12px;
+    color: var(--color-dark);
+    background: var(--color-white);
+    border: 1px solid var(--color-dark);
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+.pagination__button:hover,
+.pagination__button.is-current {
+    color: var(--color-white);
+    background: var(--color-purple);
+    border-color: var(--color-purple);
+}
+
+.pagination__button[aria-disabled="true"] {
+    color: #777777;
+    background: #E5E5E5;
+    border-color: #AAAAAA;
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+/* =============================================================
+   9. MODAIS E OVERLAY
+   ============================================================= */
+.modal-overlay {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.48);
+}
+
+.modal {
+    position: relative;
+    width: min(100%, 430px);
+    max-height: calc(100vh - 40px);
+    padding: 28px 30px 24px;
+    overflow-y: auto;
+    background: var(--color-white);
+    border-radius: 9px;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.22);
+}
+
+.modal--login {
+    width: min(100%, 350px);
+}
+
+.modal--record {
+    width: min(100%, 540px);
+}
+
+.modal__close {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: transparent;
+    border: 0;
+}
+
+.modal__close img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+}
+
+.modal__title {
+    margin-bottom: 24px;
+    color: var(--color-dark);
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* =============================================================
+   10. FORMULÁRIOS E VALIDAÇÃO
+   ============================================================= */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.form__field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.form__field label {
+    color: var(--color-dark);
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.form__field input,
+.form__field select {
+    width: 100%;
+    min-height: 37px;
+    padding: 8px 10px;
+    color: var(--color-dark);
+    background: var(--color-white);
+    border: 1px solid #888888;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.form__field input::placeholder {
+    color: #999999;
+}
+
+.form__field input:focus,
+.form__field select:focus,
+.comment-form textarea:focus {
+    border-color: var(--color-purple);
+    outline: none;
+}
+
+/* Classe que o JavaScript poderá adicionar aos campos inválidos. */
+.form__field input.is-invalid,
+.form__field select.is-invalid,
+.comment-form textarea.is-invalid {
+    border: 1px solid var(--color-red);
+}
+
+.form-error,
+.form__general-error {
+    min-height: 0;
+    color: var(--color-red);
+    font-size: 10px;
+}
+
+.form__hint {
+    color: var(--color-muted);
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 16px;
+}
+
+.modal__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.modal__actions .button {
+    min-width: 105px;
+}
+
+/* =============================================================
+   11. RESPONSIVIDADE
+   ============================================================= */
+@media (max-width: 900px) {
+    .app-layout {
+        grid-template-columns: 190px minmax(0, 1fr);
+        gap: 12px;
+        width: min(100% - 24px, 100%);
+    }
+
+    .main-content {
+        padding: 14px;
+    }
+
+    .records-grid {
+        gap: 14px;
+    }
+
+    .record-card {
+        padding: 14px 12px 11px;
+    }
+
+    .filter-bar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 680px) {
+    .app-layout {
+        grid-template-columns: 1fr;
+        width: min(100% - 20px, 100%);
+        margin: 10px auto;
+    }
+
+    .sidebar {
+        min-height: auto;
+        padding: 16px;
+    }
+
+    .sidebar__logo {
+        width: 110px;
+        height: 65px;
+    }
+
+    .sidebar__title {
+        font-size: 14px;
+    }
+
+    .indicators {
+        margin-top: 16px;
+    }
+
+    .indicators__title {
+        margin-bottom: 12px;
+    }
+
+    .indicator {
+        margin: 10px 0;
+    }
+
+    .sidebar__separator {
+        margin: 14px 0;
+    }
+
+    .sidebar__footer {
+        padding-top: 18px;
+    }
+
+    .main-content {
+        padding: 12px;
+    }
+
+    .records-grid {
+        grid-template-columns: 1fr;
+        width: min(100%, 420px);
+    }
+
+    .record-card {
+        min-height: 235px;
+        padding: 16px;
+    }
+
+    .record-card__edit {
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+
+@media (max-width: 420px) {
+    .filter-options {
+        gap: 3px;
+    }
+
+    .filter-button {
+        padding: 0 7px;
+        font-size: 9px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .modal {
+        padding: 26px 18px 20px;
+    }
+
+    .modal__actions {
+        flex-direction: column-reverse;
+    }
+
+    .modal__actions .button {
+        width: 100%;
+    }
+
+    .pagination {
+        gap: 5px;
+    }
+
+    .pagination__button {
+        padding: 0 8px;
+    }
+}
